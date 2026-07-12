@@ -109,10 +109,6 @@ export default function App() {
     return () => clearTimeout(t);
   }, []);
 
-  const _handleCopy = () => {
-    navigator.clipboard.writeText('hello@nexus.ai');
-  };
-
   return (
     <div className="relative w-full min-h-screen text-black select-none font-body bg-canvas">
       {/* Fixed Background Video */}
