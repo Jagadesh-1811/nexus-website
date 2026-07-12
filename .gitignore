@@ -12,6 +12,10 @@ dist
 dist-ssr
 *.local
 
+# Large release artifacts are uploaded through GitHub Releases.
+*.exe
+*.zip
+
 # Editor directories and files
 .vscode/*
 !.vscode/extensions.json

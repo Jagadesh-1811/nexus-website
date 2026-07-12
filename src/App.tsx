@@ -1,5 +1,7 @@
 import { useState, useEffect, useRef } from 'react';
 
+const downloadUrl = 'https://drive.google.com/file/d/1CxDemO-NpmRkMxbfGS27hP0ZVpinlEaG/view?usp=sharing';
+
 function useTypewriter(text: string, speed = 38, startDelay = 600) {
   const [displayed, setDisplayed] = useState('');
   const [done, setDone] = useState(false);
@@ -153,7 +155,7 @@ export default function App() {
               <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path></svg>
             )}
           </button>
-          <a href="#download" className="text-[18px] text-white font-medium bg-[#cc785c] hover:bg-[#a9583e] px-6 py-2 rounded-full transition-colors">Download Now</a>
+          <a href={downloadUrl} className="text-[18px] text-white font-medium bg-[#cc785c] hover:bg-[#a9583e] px-6 py-2 rounded-full transition-colors">Download Now</a>
         </div>
 
         {/* Mobile Hamburger */}
@@ -176,7 +178,7 @@ export default function App() {
         <a href="#security" onClick={() => setMenuOpen(false)} className="text-[32px] font-medium text-white">Security</a>
         <a href="#integrations" onClick={() => setMenuOpen(false)} className="text-[32px] font-medium text-white">Integrations</a>
         <div className="h-px bg-white/10 w-full max-w-[600px] my-6"></div>
-        <a href="#download" onClick={() => setMenuOpen(false)} className="text-[32px] font-medium text-white underline">Download</a>
+        <a href={downloadUrl} onClick={() => setMenuOpen(false)} className="text-[32px] font-medium text-white underline">Download</a>
       </div>
 
       {/* Scrollable Container */}
@@ -231,7 +233,7 @@ export default function App() {
 
             {/* Download CTA */}
             <div className={`mt-8 transition-all duration-500 ease-out delay-150 ${pillsVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-[8px]'}`}>
-              <a href="#download" className="inline-flex items-center justify-center bg-white text-black rounded-full font-medium px-8 py-3.5 hover:bg-gray-200 transition-colors text-lg w-fit">
+              <a href={downloadUrl} className="inline-flex items-center justify-center bg-white text-black rounded-full font-medium px-8 py-3.5 hover:bg-gray-200 transition-colors text-lg w-fit">
                 Download Nexus Console
               </a>
             </div>
@@ -434,7 +436,7 @@ export default function App() {
         <section className="mt-32 mb-24 text-center px-5 border-t border-white/10 pt-24">
           <h3 className="text-3xl sm:text-4xl font-heading font-semibold text-white mb-6">Experience the Nexus AI intelligence console today.</h3>
           <div className="mt-8 flex justify-center gap-6">
-            <a href="#download" className="landing-auth-btn-primary">
+            <a href={downloadUrl} className="landing-auth-btn-primary">
               Download Now
             </a>
           </div>
