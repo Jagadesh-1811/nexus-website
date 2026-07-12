@@ -109,7 +109,7 @@ export default function App() {
     return () => clearTimeout(t);
   }, []);
 
-  const handleCopy = () => {
+  const _handleCopy = () => {
     navigator.clipboard.writeText('hello@nexus.ai');
   };
 
