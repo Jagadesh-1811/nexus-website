@@ -1,0 +1,148 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --font-heading: 'HelveticaNowDisplay-Medium', 'Helvetica Neue', Arial, sans-serif;
+  --font-body: 'HelveticaNowDisplayW01-Rg', 'Helvetica Neue', Arial, sans-serif;
+}
+
+body {
+  font-family: var(--font-body);
+  margin: 0;
+  padding: 0;
+  background-color: #f8f9fa;
+  color: #000;
+  overflow-x: hidden;
+}
+
+@layer utilities {
+  .landing-container-padding {
+    @apply px-5 sm:px-8 md:px-10 lg:px-16;
+  }
+  .subsystems-title-gap {
+    @apply mb-12 sm:mb-16 md:mb-20;
+  }
+  .subsystems-grid-gap {
+    @apply gap-8 sm:gap-10 md:gap-12;
+  }
+  .landing-pill {
+    @apply inline-flex items-center justify-center bg-white text-black border border-black/10 rounded-full text-[13px] sm:text-[15px] px-4 sm:px-5 py-[0.3em] mx-[0.2em] mb-[0.4em] whitespace-nowrap hover:bg-black hover:text-white transition-colors duration-200;
+  }
+  .landing-auth-btn-primary {
+    @apply inline-flex items-center justify-center bg-black text-white rounded-full font-medium px-8 py-3.5 hover:bg-black/80 transition-colors text-lg;
+  }
+  .landing-auth-btn-secondary {
+    @apply inline-flex items-center justify-center bg-transparent text-black border border-black rounded-full font-medium px-8 py-3.5 hover:bg-black/5 transition-colors text-lg;
+  }
+}
+
+@layer components {
+  /* Main Panels & Spotlight Cards */
+  .flat-panel, .glow-card {
+    background: rgba(255, 255, 255, 0.75);
+    -webkit-backdrop-filter: blur(12px);
+    backdrop-filter: blur(12px);
+    border: 1px solid #e6dfd8;
+  }
+  .flat-panel h2, .glow-card h2, .flat-panel h3, .glow-card h3 {
+    color: #141413;
+  }
+  .flat-panel p, .glow-card p, .flat-panel div, .glow-card div {
+    color: #3d3d3a;
+  }
+
+  /* Action Item Cards */
+  .action-item-card {
+    background: #faf9f5;
+    border: 1px solid #e6dfd8;
+  }
+  .action-item-card.validated {
+    border-left: 4px solid #5db872;
+    background: linear-gradient(90deg, rgba(93, 184, 114, 0.04), #faf9f5);
+  }
+  .action-item-card.flagged {
+    border-left: 4px solid #e8a55a;
+    background: linear-gradient(90deg, rgba(232, 165, 90, 0.05), #faf9f5);
+  }
+  .action-item-card.risk {
+    border-left: 4px solid #c64545;
+    background: linear-gradient(90deg, rgba(198, 69, 69, 0.04), #faf9f5);
+  }
+
+  /* Secondary / Default Buttons */
+  .btn {
+    background: #faf9f5;
+    border: 1px solid #e6dfd8;
+    color: #141413;
+  }
+  .btn:hover {
+    background: #efe9de;
+    border-color: #e8e0d2;
+  }
+
+  /* Primary / Action Buttons */
+  .btn.primary {
+    background: #cc785c;
+    border: 1px solid #cc785c;
+    color: #ffffff;
+  }
+  .btn.primary:hover {
+    background: #a9583e;
+    border-color: #a9583e;
+  }
+  .btn.primary:disabled {
+    background: #e6dfd8;
+    color: #6c6a64;
+    border-color: transparent;
+  }
+
+  /* Dark Mode */
+  .dark .flat-panel, .dark .glow-card {
+    background: #1f1e1b;
+    --backdrop: rgba(31, 30, 27, 0.96);
+    border: 1px solid #33312e;
+  }
+  .dark .flat-panel:hover, .dark .glow-card:hover {
+    background: rgba(255, 255, 255, 0.12); /* Hover Glow Spotlight */
+  }
+  .dark .flat-panel h2, .dark .glow-card h2, .dark .flat-panel h3, .dark .glow-card h3, .dark .flat-panel strong, .dark .glow-card strong {
+    color: #faf9f5;
+  }
+  .dark .flat-panel p, .dark .glow-card p, .dark .flat-panel div, .dark .glow-card div {
+    color: #d2cfc9;
+  }
+
+  .dark .action-item-card {
+    background: #252320;
+    border: 1px solid #33312e;
+  }
+  .dark .action-item-card .title, .dark .action-item-card .metadata {
+    color: #faf9f5;
+  }
+  .dark .action-item-card .metadata {
+    color: #a09d96;
+  }
+  .dark .action-item-card.validated {
+    border-left: 4px solid #5db872;
+    background: linear-gradient(90deg, rgba(93, 184, 114, 0.08), #252320);
+  }
+  .dark .action-item-card.flagged {
+    border-left: 4px solid #e8a55a;
+    background: linear-gradient(90deg, rgba(232, 165, 90, 0.08), #252320);
+  }
+  .dark .action-item-card.risk {
+    border-left: 4px solid #c64545;
+    background: linear-gradient(90deg, rgba(198, 69, 69, 0.08), #252320);
+  }
+
+  .dark .btn:not(.primary) {
+    background: #252320;
+    border: 1px solid #33312e;
+    color: #faf9f5;
+  }
+  .dark .btn:not(.primary):hover {
+    background: #2c2a27;
+    border-color: #3d3c39;
+  }
+}
